@@ -50,3 +50,14 @@ describe("HashSet - Removal & Maintenance", () => {
     expect(set.has("banana")).toBe(false);
   });
 });
+
+describe("HashSet - Bulk Access", () => {
+  test("keys() returns an array of all stored keys", () => {
+    const set = createHashSet();
+    set.add("k1");
+    set.add("k2");
+
+    const keys = set.keys().sort();
+    expect(keys).toEqual(["k1", "k2"]);
+  });
+});

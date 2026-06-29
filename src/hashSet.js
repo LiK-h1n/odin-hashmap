@@ -123,7 +123,24 @@ function createHashSet() {
     _length = 0;
   };
 
-  return { add, has, length, remove, clear };
+  const keys = () => {
+    const array = [];
+
+    _buckets.forEach((bucket) => {
+      if (bucket !== undefined) {
+        let tempNode = bucket.getHeadNode();
+
+        while (tempNode != null) {
+          array.push(tempNode.value);
+          tempNode = tempNode.nextNode;
+        }
+      }
+    });
+
+    return array;
+  };
+
+  return { add, has, length, remove, clear, keys };
 }
 
 export { createHashSet };
