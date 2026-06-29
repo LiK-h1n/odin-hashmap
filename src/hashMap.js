@@ -42,6 +42,23 @@ function createHashMap() {
     return -1;
   };
 
+  const _getAllEntries = () => {
+    const allEntries = [];
+
+    _buckets.forEach((bucket) => {
+      if (bucket !== undefined) {
+        let tempNode = bucket.getHeadNode();
+
+        while (tempNode != null) {
+          allEntries.push(tempNode.value);
+          tempNode = tempNode.nextNode;
+        }
+      }
+    });
+
+    return allEntries;
+  };
+
   const hash = (key) => {
     let hashCode = 0;
     const primeNumber = 31;
@@ -136,7 +153,13 @@ function createHashMap() {
     _length = 0;
   };
 
-  return { hash, get, set, length, has, remove, clear };
+  const keys = () => _getAllEntries().map((value) => value[0]);
+
+  const values = () => _getAllEntries().map((value) => value[1]);
+
+  const entries = () => _getAllEntries();
+
+  return { hash, get, set, length, has, remove, clear, keys, values, entries };
 }
 
 export { createHashMap };

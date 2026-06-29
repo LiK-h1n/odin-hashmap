@@ -68,3 +68,20 @@ describe("HashMap - Removal & Maintenance", () => {
     expect(map.has("b")).toBe(false);
   });
 });
+
+describe("HashMap - Bulk Access", () => {
+  test("keys, values, and entries return correct arrays", () => {
+    const map = createHashMap();
+    map.set("k1", "v1");
+    map.set("k2", "v2");
+
+    expect(map.keys().sort()).toEqual(["k1", "k2"]);
+    expect(map.values().sort()).toEqual(["v1", "v2"]);
+    expect(map.entries().sort()).toEqual(
+      [
+        ["k1", "v1"],
+        ["k2", "v2"],
+      ].sort()
+    );
+  });
+});
