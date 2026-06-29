@@ -72,6 +72,7 @@ function createHashMap() {
 
   const set = (key, value) => {
     const index = hash(key);
+    const newKey = !has(key);
 
     if (_indexValid(index)) {
       if (_buckets[index] === undefined) {
@@ -90,6 +91,20 @@ function createHashMap() {
           linkedList.append([key, value]);
           ++_length;
         }
+      }
+    }
+
+    if (newKey) {
+      if (_length / _capacity > _loadFactor) {
+        const array = _getAllEntries();
+
+        _capacity *= 2;
+        _buckets = new Array(_capacity);
+        _length = 0;
+
+        array.forEach(([key, value]) => {
+          set(key, value);
+        });
       }
     }
   };
