@@ -43,3 +43,28 @@ describe("HashMap - CRUD Operations", () => {
     expect(map.has("inactive")).toBe(false);
   });
 });
+
+describe("HashMap - Removal & Maintenance", () => {
+  let map;
+  beforeEach(() => {
+    map = createHashMap();
+    map.set("a", 1);
+    map.set("b", 2);
+  });
+
+  test("remove returns true and deletes entry", () => {
+    expect(map.remove("a")).toBe(true);
+    expect(map.has("a")).toBe(false);
+    expect(map.length()).toBe(1);
+  });
+
+  test("remove returns false if key doesn't exist", () => {
+    expect(map.remove("z")).toBe(false);
+  });
+
+  test("clear wipes all entries", () => {
+    map.clear();
+    expect(map.length()).toBe(0);
+    expect(map.has("b")).toBe(false);
+  });
+});

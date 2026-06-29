@@ -6,17 +6,6 @@ function createHashMap() {
   let _buckets = new Array(_capacity);
   let _length = 0;
 
-  const hash = (key) => {
-    let hashCode = 0;
-    const primeNumber = 31;
-
-    for (let i = 0; i < key.length; i++) {
-      hashCode = (primeNumber * hashCode + key.charCodeAt(i)) % _capacity;
-    }
-
-    return hashCode;
-  };
-
   const _indexValid = (index) => {
     if (index < 0 || index >= _buckets.length) {
       throw new Error("Trying to access index out of bounds");
@@ -28,7 +17,7 @@ function createHashMap() {
   const _findNodeByKey = (linkedList, key) => {
     let tempNode = linkedList.getHeadNode();
 
-    while (tempNode !== null) {
+    while (tempNode !== null && tempNode !== undefined) {
       if (tempNode.value[0] === key) {
         return tempNode;
       }
@@ -36,6 +25,32 @@ function createHashMap() {
     }
 
     return null;
+  };
+
+  const _findNodeIndexByKey = (linkedList, key) => {
+    let tempNode = linkedList.getHeadNode();
+    let index = 0;
+
+    while (tempNode !== null && tempNode !== undefined) {
+      if (tempNode.value[0] === key) {
+        return index;
+      }
+      tempNode = tempNode.nextNode;
+      index++;
+    }
+
+    return -1;
+  };
+
+  const hash = (key) => {
+    let hashCode = 0;
+    const primeNumber = 31;
+
+    for (let i = 0; i < key.length; i++) {
+      hashCode = (primeNumber * hashCode + key.charCodeAt(i)) % _capacity;
+    }
+
+    return hashCode;
   };
 
   const set = (key, value) => {
@@ -93,7 +108,35 @@ function createHashMap() {
     }
   };
 
-  return { hash, get, set, length, has };
+  const remove = (key) => {
+    const index = hash(key);
+
+    if (_indexValid(index)) {
+      if (_buckets[index] === undefined) {
+        return false;
+      } else {
+        let linkedList = _buckets[index];
+        let nodeIndex = _findNodeIndexByKey(linkedList, key);
+
+        if (nodeIndex === -1) {
+          return false;
+        } else {
+          linkedList.removeAt(nodeIndex);
+          --_length;
+
+          return true;
+        }
+      }
+    }
+  };
+
+  const clear = () => {
+    _buckets = new Array(_capacity);
+
+    _length = 0;
+  };
+
+  return { hash, get, set, length, has, remove, clear };
 }
 
 export { createHashMap };
