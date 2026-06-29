@@ -1,6 +1,10 @@
+import { createLinkedList } from "../../odin-linked-lists/src/linkedList";
+
 function createHashMap() {
-  let _loadFactor = 0.75;
+  const _loadFactor = 0.75;
   let _capacity = 16;
+  let _buckets = new Array(_capacity);
+  let _length = 0;
 
   const hash = (key) => {
     let hashCode = 0;
@@ -13,7 +17,83 @@ function createHashMap() {
     return hashCode;
   };
 
-  return { hash };
+  const _indexValid = (index) => {
+    if (index < 0 || index >= _buckets.length) {
+      throw new Error("Trying to access index out of bounds");
+    }
+
+    return true;
+  };
+
+  const _findNodeByKey = (linkedList, key) => {
+    let tempNode = linkedList.getHeadNode();
+
+    while (tempNode !== null) {
+      if (tempNode.value[0] === key) {
+        return tempNode;
+      }
+      tempNode = tempNode.nextNode;
+    }
+
+    return null;
+  };
+
+  const set = (key, value) => {
+    const index = hash(key);
+
+    if (_indexValid(index)) {
+      if (_buckets[index] === undefined) {
+        let linkedList = createLinkedList();
+
+        linkedList.append([key, value]);
+        _buckets[index] = linkedList;
+        ++_length;
+      } else {
+        let linkedList = _buckets[index];
+        let node = _findNodeByKey(linkedList, key);
+
+        if (node !== null) {
+          node.value[1] = value;
+        } else {
+          linkedList.append([key, value]);
+          ++_length;
+        }
+      }
+    }
+  };
+
+  const get = (key) => {
+    const index = hash(key);
+
+    if (_indexValid(index)) {
+      if (_buckets[index] === undefined) {
+        return null;
+      } else {
+        let linkedList = _buckets[index];
+        let node = _findNodeByKey(linkedList, key);
+
+        if (node === null) {
+          return null;
+        } else {
+          return node.value[1];
+        }
+      }
+    }
+  };
+
+  const length = () => _length;
+
+  const has = (key) => {
+    const value = get(key);
+
+    if (value === null) {
+      return false;
+    } else {
+      return true;
+    }
+  };
+
+  return { hash, get, set, length, has };
 }
 
 export { createHashMap };

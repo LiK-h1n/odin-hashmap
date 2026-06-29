@@ -14,3 +14,32 @@ describe("HashMap - Hashing & Safety", () => {
     expect(() => map.hash(longKey)).not.toThrow();
   });
 });
+
+describe("HashMap - CRUD Operations", () => {
+  let map;
+  beforeEach(() => {
+    map = createHashMap();
+  });
+
+  test("set and get values correctly", () => {
+    map.set("name", "Likhin");
+    expect(map.get("name")).toBe("Likhin");
+  });
+
+  test("set overwrites existing values for the same key", () => {
+    map.set("color", "red");
+    map.set("color", "blue");
+    expect(map.get("color")).toBe("blue");
+    expect(map.length()).toBe(1);
+  });
+
+  test("get returns null if key is not found", () => {
+    expect(map.get("ghost")).toBeNull();
+  });
+
+  test("has returns true/false correctly", () => {
+    map.set("active", "true");
+    expect(map.has("active")).toBe(true);
+    expect(map.has("inactive")).toBe(false);
+  });
+});
