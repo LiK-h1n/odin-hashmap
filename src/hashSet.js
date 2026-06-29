@@ -27,6 +27,21 @@ function createHashSet() {
     return null;
   };
 
+  const _findNodeIndexByKey = (linkedList, key) => {
+    let tempNode = linkedList.getHeadNode();
+    let index = 0;
+
+    while (tempNode !== null && tempNode !== undefined) {
+      if (tempNode.value === key) {
+        return index;
+      }
+      tempNode = tempNode.nextNode;
+      index++;
+    }
+
+    return -1;
+  };
+
   const hash = (key) => {
     let hashCode = 0;
     const primeNumber = 31;
@@ -81,7 +96,34 @@ function createHashSet() {
 
   const length = () => _length;
 
-  return { add, has, length };
+  const remove = (key) => {
+    const index = hash(key);
+
+    if (_indexValid(index)) {
+      if (_buckets[index] === undefined) {
+        return false;
+      } else {
+        let linkedList = _buckets[index];
+        let nodeIndex = _findNodeIndexByKey(linkedList, key);
+
+        if (nodeIndex === -1) {
+          return false;
+        } else {
+          linkedList.removeAt(nodeIndex);
+          --_length;
+
+          return true;
+        }
+      }
+    }
+  };
+
+  const clear = () => {
+    _buckets = new Array(_capacity);
+    _length = 0;
+  };
+
+  return { add, has, length, remove, clear };
 }
 
 export { createHashSet };

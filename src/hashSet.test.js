@@ -25,3 +25,28 @@ describe("HashSet - Basic Operations", () => {
     expect(set.length()).toBe(3);
   });
 });
+
+describe("HashSet - Removal & Maintenance", () => {
+  let set;
+  beforeEach(() => {
+    set = createHashSet();
+    set.add("apple");
+    set.add("banana");
+  });
+
+  test("remove() should return true and delete the key", () => {
+    expect(set.remove("apple")).toBe(true);
+    expect(set.has("apple")).toBe(false);
+    expect(set.length()).toBe(1);
+  });
+
+  test("remove() should return false if key doesn't exist", () => {
+    expect(set.remove("cherry")).toBe(false);
+  });
+
+  test("clear() should wipe the set", () => {
+    set.clear();
+    expect(set.length()).toBe(0);
+    expect(set.has("banana")).toBe(false);
+  });
+});
