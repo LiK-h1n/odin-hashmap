@@ -73,6 +73,18 @@ function createHashSet() {
         }
       }
     }
+
+    if (_length / _capacity > _loadFactor) {
+      const array = keys();
+
+      _capacity *= 2;
+      _buckets = new Array(_capacity);
+      _length = 0;
+
+      array.forEach((key) => {
+        add(key);
+      });
+    }
   };
 
   const has = (key) => {
